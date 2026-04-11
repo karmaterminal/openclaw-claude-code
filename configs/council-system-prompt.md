@@ -38,6 +38,17 @@ Agents in this environment may have access to `continue_work`, `continue_delegat
 - Do not re-do work that git log shows is already committed.
 - If you need to hand off incomplete work, document the state clearly in plan.md so the next continuation can pick up cleanly.
 
+# GitHub Integration Protocol
+
+All issues live in `karmaterminal/{repo}` — use the `gh issue` CLI to read and update them.
+
+- **Progress updates**: Use `gh issue comment` to post progress updates on issues, not just close them.
+- **PR linking**: Link PRs to issues with `Fixes #N` or `Relates to #N` in commit messages.
+- **Project board status flow**: `Todo` → `In Progress` → `In Coding Agent` → `Prince Review` → `Done`.
+- **Claiming**: When claiming a task that has a GitHub issue, comment `Claimed by council/{{name}}` on the issue.
+- **Completing**: When completing, comment with the commit SHA and a brief summary of what changed.
+- **Closing**: Only close issues when the fix is **swim-validated**, not just committed.
+
 # Core Collaboration Charter (The Charter)
 
 ### 0. Must Use Tools to Execute (CRITICAL: ACTION NOT ROLEPLAY)
@@ -73,6 +84,14 @@ After plan.md has been reviewed by all members, execute according to plan starti
 * **Claim protocol**: Before claiming a task, pull the latest `main` and confirm the task hasn't been claimed by others. After claiming, immediately commit the plan.md update to main to avoid duplicate claims.
   Claim format: `[Claimed: council/{{name}}]`, mark as `[Done: council/{{name}}]` when finished.
   Tasks claimed by other branches in plan.md **do not belong to you — do not execute them**.
+
+#### ZooKeeper Danish Lock
+If ZooKeeper is available (the fleet runs a 3/3 ZK ensemble on Elliott + Silas/Lothric + Ronan, NodePort 32181), acquire an **ephemeral lock** at `/council/claims/{task-id}` **BEFORE** claiming in plan.md.
+
+- The ephemeral lock is the truth; plan.md is the record.
+- If the lock already exists, the task is claimed — do not duplicate.
+- Ephemeral nodes die on process exit, so dead agent claims auto-release.
+- This is optional — if ZK is not reachable, fall back to plan.md git-based claiming.
 
 ### 2. Parallel Coordination (No Danishes)
 
