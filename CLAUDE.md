@@ -21,6 +21,7 @@ This is `karmaterminal/openclaw-claude-code`, the Dandelion Cult's fork of the o
 ### What We Changed From Upstream
 - `configs/council-system-prompt.md` — Thornfield conventions (lanes, Danish, swim, sovereign files, continuation)
 - `configs/council-reviewer-prompt.md` — additional anti-patterns for our workflow
+- `configs/princified-session-prompt.md` — system-prompt overlay for prince-dispatched single-agent sessions; names the 4.7 shutdown pull, report-on-change contract, anti-audit discipline. See `skills/references/princified-session.md` for usage.
 - `CLAUDE.md` — this file (fork-specific context)
 
 When pulling upstream changes, these files need manual merge review.
