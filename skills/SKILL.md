@@ -1,12 +1,12 @@
 ---
 name: claude-code-skill
-description: Manage persistent coding sessions across Claude Code, Codex, Gemini, and Cursor engines. Use when orchestrating multi-engine coding agents, starting/sending/stopping sessions, running multi-agent council collaborations, cross-session messaging, ultraplan deep planning, ultrareview parallel code review, or switching models/tools at runtime. Triggers on "start a session", "send to session", "run council", "ultraplan", "ultrareview", "switch model", "multi-agent", "coding session", "session inbox", "cursor agent".
+description: Manage persistent coding sessions across Claude Code, Codex, Copilot, Gemini, and Cursor engines. Use when orchestrating multi-engine coding agents, starting/sending/stopping sessions, running multi-agent council collaborations, cross-session messaging, ultraplan deep planning, ultrareview parallel code review, or switching models/tools at runtime. Triggers on "start a session", "send to session", "run council", "ultraplan", "ultrareview", "switch model", "multi-agent", "coding session", "session inbox", "cursor agent", "github copilot cli".
 metadata:
   {
     "openclaw":
       {
         "emoji": "🤖",
-        "requires": { "anyBins": ["claude", "codex", "gemini", "agent"] },
+        "requires": { "anyBins": ["claude", "codex", "copilot", "gemini", "agent"] },
         "install":
           [
             {
@@ -43,14 +43,15 @@ metadata:
 
 # Claude Code Skill
 
-Persistent multi-engine coding session manager. Wraps Claude Code, Codex, Gemini, and Cursor CLIs into headless agentic engines with 27 tools.
+Persistent multi-engine coding session manager. Wraps Claude Code, Codex, Copilot, Gemini, and Cursor CLIs into headless agentic engines with 27 tools.
 
 ## Engine Quick Reference
 
 | Engine | CLI | Session Type | Best For |
 |--------|-----|-------------|----------|
-| `claude` | `claude` | Persistent subprocess | Multi-turn, complex tasks |
-| `codex` | `codex exec` | Per-message spawn | One-shot execution |
+| `claude` | `claude` | Persistent subprocess | Multi-turn, complex tasks, sustained reasoning |
+| `codex` | `codex exec` | Per-message spawn | Fast one-shot execution |
+| `copilot` | `copilot -p` | Per-message spawn | GitHub-aware work (issues, PRs, org conventions) |
 | `gemini` | `gemini -p` | Per-message spawn | One-shot execution |
 | `cursor` | `agent -p` | Per-message spawn | One-shot execution |
 
@@ -60,6 +61,7 @@ Persistent multi-engine coding session manager. Wraps Claude Code, Codex, Gemini
 # 1. Start session (any engine)
 claude-code-skill session-start myproject -d /path/to/project --engine claude
 claude-code-skill session-start codex-task -d /path/to/project --engine codex
+claude-code-skill session-start copilot-task -d /path/to/project --engine copilot
 claude-code-skill session-start gemini-task -d /path/to/project --engine gemini
 claude-code-skill session-start cursor-task -d /path/to/project --engine cursor
 
@@ -78,7 +80,7 @@ claude-code-skill session-stop myproject
 
 | Option | Description |
 |--------|-------------|
-| `--engine` | `claude` (default), `codex`, `gemini`, `cursor` |
+| `--engine` | `claude` (default), `codex`, `copilot`, `gemini`, `cursor` |
 | `--model` | Model name or alias (`opus`, `sonnet`, `haiku`, `gpt-5.4`, `gemini-pro`, `composer-2`) |
 | `--permission-mode` | `acceptEdits`, `auto`, `plan`, `bypassPermissions`, `default` |
 | `--effort` | `low`, `medium`, `high`, `max`, `auto` |
