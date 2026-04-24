@@ -21,6 +21,7 @@ This is `karmaterminal/openclaw-claude-code`, the Dandelion Cult's fork of the o
 ### What We Changed From Upstream
 - `configs/council-system-prompt.md` — Thornfield conventions (lanes, Danish, swim, sovereign files, continuation)
 - `configs/council-reviewer-prompt.md` — additional anti-patterns for our workflow
+- `configs/princified-session-prompt.md` — system-prompt overlay for prince-dispatched single-agent sessions; names the 4.7 shutdown pull, report-on-change contract, anti-audit discipline. See `skills/references/princified-session.md` for usage.
 - `CLAUDE.md` — this file (fork-specific context)
 
 When pulling upstream changes, these files need manual merge review.
@@ -174,6 +175,7 @@ Current tested versions (update on each release):
 |--------|-----|---------------|------------|
 | Claude | `claude` | 2.1.91 | Persistent subprocess, `--output-format stream-json` |
 | Codex | `codex` | 0.118.0 | `codex exec --full-auto --skip-git-repo-check -C <dir>` |
+| Copilot | `copilot` | 1.0.34 | `copilot -p <msg> --allow-all-tools --no-color --output-format text --add-dir <dir>` |
 | Gemini | `gemini` | 0.36.0 | `gemini -p <msg> --output-format stream-json --yolo/--sandbox` |
 | Cursor | `agent` | 2026.03.30 | `agent -p <msg> --force --trust --output-format stream-json --workspace <dir>` |
 

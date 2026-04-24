@@ -33,7 +33,7 @@ export type EffortLevel = 'low' | 'medium' | 'high' | 'max' | 'auto';
 
 // ─── Engine ─────────────────────────────────────────────────────────────────
 
-export type EngineType = 'claude' | 'codex' | 'gemini' | 'cursor' | 'custom';
+export type EngineType = 'claude' | 'codex' | 'copilot' | 'gemini' | 'cursor' | 'custom';
 
 // ─── Custom Engine Config ───────────────────────────────────────────────────
 //
